@@ -111,7 +111,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (heroVideoStarted) return;
       if (lowPower) { heroVideoStarted = true; return; }
       var heroSource = heroVideo.querySelector('source');
-      var heroUrl = CONFIG.heroVideoUrl || (heroSource && heroSource.getAttribute('data-src'));
+      // Phones get a small portrait crop (SITE_CONFIG.heroVideoMobileUrl) instead of the full clip.
+      var useMobileVideo = CONFIG.heroVideoMobileUrl && window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+      var heroUrl = (useMobileVideo && CONFIG.heroVideoMobileUrl) || CONFIG.heroVideoUrl || (heroSource && heroSource.getAttribute('data-src'));
       if (!heroUrl) {
         if (heroVideoLayer) heroVideoLayer.classList.add('no-video');
         return;

@@ -42,6 +42,16 @@ isi `heroVideoPoster` di `assets/site-config.js`.
 Kalau file video diganti dengan nama yang sama, naikkan angka `?v=` di `heroVideoUrl`
 (browser menyimpan video sampai 30 hari).
 
+HP (layar sampai 720px) memakai versi yang lebih kecil: `assets/video/hero-loop-mobile.mp4`
+(potongan portrait 9:16), diatur lewat `heroVideoMobileUrl` di `assets/site-config.js`.
+Kosongkan field itu kalau HP mau memakai video utama juga. Ukuran sekarang: utama ±1,1 MB
+(1080p), HP ±0,4 MB. Kalau bikin ulang dengan ffmpeg:
+
+```
+ffmpeg -i sumber.mp4 -an -vf scale=1920:1080 -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart hero-loop.mp4
+ffmpeg -i sumber.mp4 -an -vf "crop=810:1440:1085:0,scale=540:960" -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart hero-loop-mobile.mp4
+```
+
 Rekomendasi konten (gaya Apple/Stripe/EdTech modern — sinematik, bukan raw footage):
 - Cuplikan suasana kelas, siswa presentasi bahasa Inggris, guru native mengajar,
   online learning, dan momen kolaborasi/kerja sama internasional (jabat tangan,

@@ -12,7 +12,10 @@ window.SITE_CONFIG = {
   // under /en/ that share this same config file.
   // The ?v= is a cache-buster: browsers keep hero videos for up to 30 days, so bump it
   // whenever the file is replaced under the same name.
-  heroVideoUrl: '/assets/video/hero-loop.mp4?v=3',
+  heroVideoUrl: '/assets/video/hero-loop.mp4?v=4',
+  // Smaller portrait crop used on phones (screens up to 720px wide). Leave empty to use the
+  // main video everywhere.
+  heroVideoMobileUrl: '/assets/video/hero-loop-mobile.mp4?v=1',
   // Optional still frame shown while the hero video loads, and kept as the hero background
   // for visitors who prefer reduced motion or have data-saver turned on. Left blank until a
   // poster JPG exists; do not point it at a missing file (every page load would log a 404).

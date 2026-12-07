@@ -2826,7 +2826,7 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
   #hero { padding: 88px 0 40px; }
   #hero h1 { font-size: clamp(32px, 9vw, 46px); line-height: 1.08; }
   .sp-60 { height: 22px; }
-  .hero-video-layer video { object-position: 62% 30%; }
+  .hero-video-layer video { object-position: 50% 30%; }
   .hero-scrim {
     background: linear-gradient(180deg, var(--navy) 0%, rgba(20,26,51,0.5) 24%, rgba(20,26,51,0.72) 70%, var(--navy) 100%);
   }
