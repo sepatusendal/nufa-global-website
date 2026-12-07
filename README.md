@@ -34,7 +34,7 @@ The public site is a static, no-framework HTML/CSS/JS site, in Indonesian (root)
 │   ├── video/, gallery/, logo.png, hero-poster.jpg, og-default.jpg
 ├── kelola-hj5o1d/                   # content admin (needs config.php, see config.sample.php)
 ├── nge-employee-ob/                 # employee onboarding portal
-├── scripts/                         # check-site.py, update-sitemap.py
+├── scripts/                         # check-site.py, stamp-assets.py, update-sitemap.py
 └── .cpanel.yml                      # tells cPanel what to copy into public_html
 ```
 
@@ -51,6 +51,7 @@ Then open `http://localhost:8842/index.html`. Python's server does not do the cl
 ## Before you push
 
 ```bash
+python scripts/stamp-assets.py      # after editing style.css, script.js or assets/site-config.js: bump their ?v= in every page
 python scripts/check-site.py       # broken links, missing titles, undeployed pages, leftover placeholders
 python scripts/update-sitemap.py   # refresh sitemap.xml (lastmod comes from git, so run it after committing)
 ```

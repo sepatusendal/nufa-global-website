@@ -134,6 +134,12 @@ for f in ('assets/data/articles.json', 'assets/data/events.json'):
     except Exception as e:
         err(f'{f}: invalid JSON ({e})')
 
+# shared CSS/JS links must carry the current content hash (cache busting, see stamp-assets.py)
+import subprocess
+stamp = subprocess.run([sys.executable, os.path.join('scripts', 'stamp-assets.py'), '--check'], capture_output=True, text=True)
+if stamp.returncode != 0:
+    err(stamp.stdout.strip() or 'stamp-assets.py --check failed')
+
 if errors:
     print(f'{len(errors)} problem(s):')
     for e in errors:
