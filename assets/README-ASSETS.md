@@ -18,7 +18,7 @@ CDN/hosting lain):
 
 ```js
 window.SITE_CONFIG = {
-  heroVideoUrl: '/assets/video/hero-loop.mp4?v=2', // atau: 'https://domain-lain.com/video.mp4'
+  heroVideoUrl: '/assets/video/hero-loop.mp4?v=3', // atau: 'https://domain-lain.com/video.mp4'
   heroVideoPoster: '',                             // opsional: '/assets/hero-poster.jpg' kalau file-nya sudah ada
   companyProfileVideoUrl: '',                      // kosong = tombol "Tonton Video Profil" disembunyikan
   plausibleDomain: '',                             // isi domain untuk menyalakan analytics Plausible

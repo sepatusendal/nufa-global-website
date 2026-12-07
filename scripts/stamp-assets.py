@@ -25,7 +25,8 @@ ASSETS = ['style.css', 'script.js', 'assets/site-config.js']
 
 def file_hash(path):
     with open(path, 'rb') as f:
-        return hashlib.md5(f.read()).hexdigest()[:10]
+        # normalise line endings so Windows (CRLF) and Linux (LF) checkouts give the same hash
+        return hashlib.md5(f.read().replace(b'\r\n', b'\n')).hexdigest()[:10]
 
 
 def main():
