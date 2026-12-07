@@ -380,6 +380,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 62% 30%; /* keep the faces in frame when a narrow screen crops the 16:9 footage */
   opacity: 1;
   filter: saturate(0.82) brightness(0.62) contrast(1.06);
 }
@@ -421,7 +422,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 50px;
   align-items: center;
 }
@@ -487,12 +488,11 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   font-size: 11px;
 }
 #hero h1 {
-  font-size: clamp(64px, 8vw, 118px);
+  font-size: clamp(38px, 5vw, 72px);
   color: var(--white);
   font-weight: 820;
   letter-spacing: -0.02em;
   line-height: 1.06;
-  max-width: 820px;
 }
 #hero h1 em {
   font-style: normal;
@@ -568,13 +568,21 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   display: block;
 }
 
+/* Phones: the three stats stay in one compact row (number over label) instead of a tall stack */
 @media (max-width: 560px) {
-  .hero-stats { flex-direction: column; }
-  .stat + .stat { border-left: none; border-top: 1px solid rgba(255,255,255,0.16); }
+  .hero-stats { flex-wrap: nowrap; padding: 6px 2px; }
+  .stat { flex-direction: column; text-align: center; min-width: 0; padding: 10px 6px; gap: 6px; }
+  .stat-ico { display: none; }
+  .hero-stats .stat span { font-size: 9.5px; }
+  .hero-stats .stat b { font-size: 18px; }
+  .hero-actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
 }
 
 /* --- Hero visual: flight-path globe card --- */
+/* The route map is not shown: the hero is a single full-width column over the video, so an empty
+   second column no longer squeezes the headline. Remove this line to bring the card back. */
 .hero-visual {
+  display: none;
   position: relative;
   aspect-ratio: 1/1;
   max-width: 480px;
@@ -1811,7 +1819,7 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
 @media (max-height: 1050px) {
   #hero { padding: 84px 0 34px; }
   .hero-badge { margin-bottom: 18px; }
-  #hero h1 { font-size: clamp(60px, 7.6vw, 108px); line-height: 1.05; }
+  #hero h1 { font-size: clamp(38px, 5vw, 70px); line-height: 1.05; }
   .hero-sub { margin-top: 20px; font-size: 18px; }
   .hero-actions { margin-top: 26px; }
   .hero-video-btn.gitem { margin-top: 16px; }
@@ -1825,7 +1833,7 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
 @media (max-height: 760px) {
   #hero { padding: 78px 0 22px; }
   .hero-badge { margin-bottom: 10px; }
-  #hero h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; }
+  #hero h1 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.1; }
   .hero-sub { margin-top: 8px; font-size: 14px; }
   .hero-actions { margin-top: 14px; }
   .hero-video-btn.gitem { margin-top: 8px; }
@@ -1873,7 +1881,13 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
     pointer-events: auto;
   }
   #navbar.open .nav-cta .btn-primary { display: inline-flex; }
-  .hero-stats { gap: 22px; }
+  .hero-stats { gap: 0; margin-top: 22px; }
+  .hero-actions { margin-top: 20px; }
+  #hero h1 { font-size: clamp(32px, 9vw, 50px); }
+  .hero-scrim {
+    background:
+      linear-gradient(180deg, var(--navy) 0%, rgba(20,26,51,0.5) 24%, rgba(20,26,51,0.72) 70%, var(--navy) 100%);
+  }
   .values-grid, .partner-grid, .adv-grid, .v31-grid, .eco-grid, .form-row { grid-template-columns: repeat(2, 1fr); }
   .grow-letters { display: none; }
   .cta-inner { flex-direction: column; text-align: center; padding: 40px 28px; }
@@ -1888,7 +1902,7 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
 @media (max-width: 480px) {
   .partner-grid, .adv-grid, .v31-grid, .eco-grid, .form-row, .values-grid, .footer-grid { grid-template-columns: 1fr; }
   .cta-inner h3 { font-size: 22px; }
-  #hero { padding: 130px 0 70px; }
+  #hero { padding: 88px 0 40px; }
 }
 
 /* ============================================
@@ -2735,7 +2749,7 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
 .hero-video-btn.gitem[hidden] { display: none; }
 
 /* Hero spacers (used to be inline styles) */
-.sp-60 { height: 60px; }
+.sp-60 { height: clamp(18px, 3.2vh, 60px); }
 .sp-10 { height: 10px; }
 
 /* Skip link: off-screen until a keyboard user tabs onto it */
