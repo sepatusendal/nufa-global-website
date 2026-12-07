@@ -16,7 +16,7 @@ function rl_client_ip(): string
 
 function rl_file(string $bucket): string
 {
-    return rtrim(sys_get_temp_dir(), '/\') . '/nufa-rl-' . hash('sha256', $bucket . '|' . rl_client_ip()) . '.json';
+    return rtrim(sys_get_temp_dir(), '/' . chr(92)) . '/nufa-rl-' . hash('sha256', $bucket . '|' . rl_client_ip()) . '.json';
 }
 
 /** @return int[] timestamps still inside the window */
