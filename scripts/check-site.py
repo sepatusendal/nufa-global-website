@@ -116,7 +116,7 @@ for d in ('lib', 'en', 'assets', 'kelola-hj5o1d', 'nge-employee-ob'):
 
 # media referenced from the shared config must exist
 cfg = open('assets/site-config.js', encoding='utf-8').read()
-for key in ('heroVideoUrl', 'heroVideoPoster', 'companyProfileVideoUrl'):
+for key in ('heroVideoUrl', 'heroVideoMobileUrl', 'heroVideoPoster', 'companyProfileVideoUrl'):
     m = re.search(key + r":\s*'([^']*)'", cfg)
     if m and m.group(1) and not m.group(1).startswith('http') and not os.path.exists(m.group(1).split('?')[0].lstrip('/')):
         err(f'assets/site-config.js: {key} points at missing file {m.group(1)}')
