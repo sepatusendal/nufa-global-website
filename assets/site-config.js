@@ -10,10 +10,13 @@ window.SITE_CONFIG = {
   // Uses a root-absolute path (leading /) so it resolves correctly from
   // both the Indonesian pages at the site root and the English pages
   // under /en/ that share this same config file.
-  heroVideoUrl: '/assets/video/hero-loop.mp4',
-  // Still frame shown while the hero video loads, and kept as the hero background
-  // for visitors who prefer reduced motion or have data-saver turned on.
-  heroVideoPoster: '/assets/hero-poster.jpg',
+  // The ?v= is a cache-buster: browsers keep hero videos for up to 30 days, so bump it
+  // whenever the file is replaced under the same name.
+  heroVideoUrl: '/assets/video/hero-loop.mp4?v=2',
+  // Optional still frame shown while the hero video loads, and kept as the hero background
+  // for visitors who prefer reduced motion or have data-saver turned on. Left blank until a
+  // poster JPG exists; do not point it at a missing file (every page load would log a 404).
+  heroVideoPoster: '',
 
   // Video opened by the "Tonton Video Profil" / "Watch Profile Video" button in the hero.
   // Leave it empty to hide the button. Once the file exists (for example

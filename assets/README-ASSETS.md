@@ -18,8 +18,8 @@ CDN/hosting lain):
 
 ```js
 window.SITE_CONFIG = {
-  heroVideoUrl: '/assets/video/hero-loop.mp4',     // atau: 'https://domain-lain.com/video.mp4'
-  heroVideoPoster: '/assets/hero-poster.jpg',
+  heroVideoUrl: '/assets/video/hero-loop.mp4?v=2', // atau: 'https://domain-lain.com/video.mp4'
+  heroVideoPoster: '',                             // opsional: '/assets/hero-poster.jpg' kalau file-nya sudah ada
   companyProfileVideoUrl: '',                      // kosong = tombol "Tonton Video Profil" disembunyikan
   plausibleDomain: '',                             // isi domain untuk menyalakan analytics Plausible
 };
@@ -35,8 +35,12 @@ untuk hal lain harus ditambahkan di sana.
 ## 1. Video Hero (background sinematik di Beranda)
 
 Taruh di: `assets/video/hero-loop.mp4`
-Taruh juga: `assets/hero-poster.jpg` (gambar diam yang tampil sebelum video loading, dan tetap
-dipakai untuk pengunjung yang mematikan animasi / menyalakan hemat data)
+Opsional: `assets/hero-poster.jpg` (gambar diam yang tampil sebelum video loading, dan tetap
+dipakai untuk pengunjung yang mematikan animasi / menyalakan hemat data). Kalau ditambahkan,
+isi `heroVideoPoster` di `assets/site-config.js`.
+
+Kalau file video diganti dengan nama yang sama, naikkan angka `?v=` di `heroVideoUrl`
+(browser menyimpan video sampai 30 hari).
 
 Rekomendasi konten (gaya Apple/Stripe/EdTech modern — sinematik, bukan raw footage):
 - Cuplikan suasana kelas, siswa presentasi bahasa Inggris, guru native mengajar,
