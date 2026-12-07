@@ -488,7 +488,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   font-size: 11px;
 }
 #hero h1 {
-  font-size: clamp(38px, 5.4vw, 78px);
+  font-size: clamp(38px, 5vw, 72px);
   color: var(--white);
   font-weight: 820;
   letter-spacing: -0.02em;
@@ -1819,7 +1819,7 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
 @media (max-height: 1050px) {
   #hero { padding: 84px 0 34px; }
   .hero-badge { margin-bottom: 18px; }
-  #hero h1 { font-size: clamp(38px, 5.2vw, 76px); line-height: 1.05; }
+  #hero h1 { font-size: clamp(38px, 5vw, 70px); line-height: 1.05; }
   .hero-sub { margin-top: 20px; font-size: 18px; }
   .hero-actions { margin-top: 26px; }
   .hero-video-btn.gitem { margin-top: 16px; }
