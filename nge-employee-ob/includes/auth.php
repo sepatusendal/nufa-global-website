@@ -13,6 +13,18 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/../../lib/ratelimit.php';
+
+// Failed logins are counted per IP (not per session, which an attacker can simply discard).
+const LOGIN_BUCKET = 'portal-login';
+const LOGIN_MAX_FAILURES = 8;
+const LOGIN_WINDOW_SECONDS = 900;
+
+function login_locked(): bool
+{
+    return rl_blocked(LOGIN_BUCKET, LOGIN_MAX_FAILURES, LOGIN_WINDOW_SECONDS);
+}
+
 function is_logged_in(): bool
 {
     return !empty($_SESSION['employee_logged_in']);
@@ -27,10 +39,8 @@ function require_login(): void
 
 function attempt_login(string $username, string $password): bool
 {
-    // Small delay + attempt cap to blunt brute-force guessing.
-    $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
-    if ($_SESSION['login_attempts'] > 20) {
-        sleep(3);
+    if (login_locked()) {
+        return false;
     }
 
     $username = strtolower(trim($username));
@@ -39,17 +49,22 @@ function attempt_login(string $username, string $password): bool
             continue;
         }
         if (!password_verify($password, (string) ($emp['password_hash'] ?? ''))) {
+            rl_hit(LOGIN_BUCKET, LOGIN_WINDOW_SECONDS);
+            usleep(400000);
             return false;
         }
+        rl_reset(LOGIN_BUCKET);
         session_regenerate_id(true);
         $_SESSION['employee_logged_in'] = true;
         $_SESSION['employee_username'] = $emp['username'];
         $_SESSION['employee_name'] = $emp['name'] ?? $emp['username'];
         $_SESSION['employee_email'] = $emp['email'] ?? '';
         $_SESSION['employee_email_password'] = $emp['email_password'] ?? '';
-        unset($_SESSION['login_attempts']);
         return true;
     }
+    // Unknown username: count it as a failure too.
+    rl_hit(LOGIN_BUCKET, LOGIN_WINDOW_SECONDS);
+    usleep(400000);
     return false;
 }
 

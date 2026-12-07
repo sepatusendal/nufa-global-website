@@ -1,0 +1,11 @@
+# Uploaded photos/videos are plain static files. Never let the server run anything in here,
+# even if a script with a fake extension slips past the upload checks.
+<FilesMatch "\.(php[0-9]*|phtml|phar|pl|py|cgi|sh)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+  </IfModule>
+</FilesMatch>

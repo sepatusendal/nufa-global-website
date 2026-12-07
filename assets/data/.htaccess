@@ -2,7 +2,7 @@
 # PHP membaca file-file ini lewat filesystem, jadi blok HTTP aman buat panel
 # admin dan portal karyawan. articles.json & events.json sengaja tetap publik
 # karena di-fetch langsung oleh halaman Berita & Event.
-<FilesMatch "^(employees|memos)\.json(\..*)?$|\.tmp$">
+<FilesMatch "^(employees|memos)\.json(\..*)?$|\.(tmp|lock)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

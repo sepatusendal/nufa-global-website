@@ -15,8 +15,10 @@
 <meta property="og:title" content="Beranda — International Education Ecosystem — NUFA Global Education">
 <meta property="og:description" content="NUFA Global Education — International Education Ecosystem Company. English Course, English Camp, Immersion, Study Abroad, Native English Speaker, dan Teacher Training untuk sekolah di Indonesia.">
 <meta property="og:url" content="https://www.nufaglobaledu.com/">
-<meta property="og:image" content="https://www.nufaglobaledu.com/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.nufaglobaledu.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,11 +49,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
 <header id="navbar">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="assets/logo.png" alt="NUFA Global Education"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-nav">
       <div class="nav-item"><a href="/" class="active">Beranda</a></div>
       <div class="nav-item has-dropdown">
         <a href="/about">Tentang ▾</a>
@@ -86,13 +89,14 @@
     </nav>
     <div class="nav-cta">
       <div class="lang-switch"><a href="/" class="active">ID</a><a href="/en/">EN</a></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
       <a href="/contact" class="btn btn-primary">Konsultasi Gratis</a>
     </div>
   </div>
 </header>
+<span id="main-content" tabindex="-1"></span>
 
 
 <!-- ============ HERO ============ -->
@@ -108,18 +112,18 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="hero-badge"><span class="dot">✓</span> International Education Ecosystem Company</div>
-      <div style="height: 60px;"></div>
+      <div class="sp-60"></div>
       <h1>Membawa Siswa Indonesia<br>menjadi <em>Global Citizen!</em></h1>
-<div style="height: 60px;"></div>
+<div class="sp-60"></div>
       <div class="hero-actions">
         <a href="/school-partnership" class="btn btn-primary">Ajukan Kerja Sama Sekarang! →</a>
         <a href="/programs" class="btn btn-ghost">Lihat Semua Program</a>
       </div>
-      <button type="button" class="hero-video-btn gitem show" data-cat="home" data-type="video" data-title="Video Profil NUFA Global Education" data-cat-label="Company Profile" data-src="assets/video/company-profile.mp4">
+      <button type="button" class="hero-video-btn gitem show" hidden data-cat="home" data-type="video" data-title="Video Profil NUFA Global Education" data-cat-label="Company Profile" data-src="assets/video/company-profile.mp4">
         <span class="playbtn-mini">▶</span> Tonton Video Profil NUFA Global
       </button>
       <div></div>
-      <div style="height: 10px;"></div>
+      <div class="sp-10"></div>
       <div class="hero-stats">
         <div class="stat">
           <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
@@ -557,6 +561,10 @@
         </select>
       </div>
       <div class="field"><label for="f-message">Pesan</label><textarea id="f-message" placeholder="Ceritakan kebutuhan sekolah Anda..."></textarea></div>
+      <div class="field field-consent">
+        <label class="consent"><input type="checkbox" id="f-consent" required> <span>Saya setuju data saya diproses sesuai <a href="/privacy-policy" target="_blank" rel="noopener">Kebijakan Privasi</a> agar NUFA Global dapat menindaklanjuti permintaan konsultasi ini.</span></label>
+      </div>
+      <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn btn-primary btn-block">Kirim Permintaan Konsultasi</button>
       <p class="form-note">Kami akan merespons dalam 1x24 jam kerja.</p>
     </form>
@@ -625,7 +633,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 PT NUFA Global Education. All rights reserved.</span>
+      <span>© 2026 PT NUFA Global Education. All rights reserved. · <a href="/privacy-policy">Kebijakan Privasi</a></span>
       <div class="footer-social">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="LinkedIn">IN</a>

@@ -1,10 +1,9 @@
 /* ============================================
    NUFA GLOBAL EDUCATION — Site Config
    Edit the values below to swap media without touching any HTML.
-   Each field accepts either a local path (e.g. "assets/video/hero-loop.mp4")
+   Each media field accepts either a local path (e.g. "/assets/video/hero-loop.mp4")
    or a full URL to a video hosted elsewhere (e.g. a CDN / direct .mp4 link).
-   After editing, just re-upload this one file to Rumahweb — no other
-   changes needed.
+   After editing, just re-upload this one file — no other changes needed.
    ============================================ */
 window.SITE_CONFIG = {
   // Full-bleed cinematic background video on the homepage hero.
@@ -12,12 +11,17 @@ window.SITE_CONFIG = {
   // both the Indonesian pages at the site root and the English pages
   // under /en/ that share this same config file.
   heroVideoUrl: '/assets/video/hero-loop.mp4',
-  // Still image shown while the hero video is loading.
-  // Left blank because assets/hero-poster.jpg was never uploaded — pointing
-  // at a missing file makes every homepage load fire a 404. Fill this back
-  // in once the poster JPG (see assets/README-ASSETS.md) is in place.
-  heroVideoPoster: '',
+  // Still frame shown while the hero video loads, and kept as the hero background
+  // for visitors who prefer reduced motion or have data-saver turned on.
+  heroVideoPoster: '/assets/hero-poster.jpg',
 
   // Video opened by the "Tonton Video Profil" / "Watch Profile Video" button in the hero.
-  companyProfileVideoUrl: '/assets/video/company-profile.mp4',
+  // Leave it empty to hide the button. Once the file exists (for example
+  // '/assets/video/company-profile.mp4'), put the path here and the button comes back.
+  companyProfileVideoUrl: '',
+
+  // Optional privacy-friendly analytics (Plausible, no cookies). Put the site's domain
+  // here (e.g. 'nufaglobaledu.com') once a Plausible account exists; leave empty for none.
+  // When it is on, clicks on WhatsApp links and contact-form submits are recorded as events.
+  plausibleDomain: '',
 };

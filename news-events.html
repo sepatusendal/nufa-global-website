@@ -14,8 +14,10 @@
 <meta property="og:title" content="Berita & Event — NUFA Global Education">
 <meta property="og:description" content="Berita, insight, dan jadwal event NUFA Global Education — English Camp, webinar guru, dan info session immersion.">
 <meta property="og:url" content="https://www.nufaglobaledu.com/news-events">
-<meta property="og:image" content="https://www.nufaglobaledu.com/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.nufaglobaledu.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 
 <link rel="icon" href="assets/logo.png" type="image/png">
@@ -45,11 +47,12 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
 <header id="navbar">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="assets/logo.png" alt="NUFA Global Education"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-nav">
       <div class="nav-item"><a href="/">Beranda</a></div>
       <div class="nav-item has-dropdown">
         <a href="/about">Tentang ▾</a>
@@ -84,13 +87,14 @@
     </nav>
     <div class="nav-cta">
       <div class="lang-switch"><a href="/news-events" class="active">ID</a><a href="/en/news-events">EN</a></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
       <a href="/contact" class="btn btn-primary">Konsultasi Gratis</a>
     </div>
   </div>
 </header>
+<span id="main-content" tabindex="-1"></span>
 
 
 <section class="page-hero">
@@ -174,7 +178,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 PT NUFA Global Education. All rights reserved.</span>
+      <span>© 2026 PT NUFA Global Education. All rights reserved. · <a href="/privacy-policy">Kebijakan Privasi</a></span>
       <div class="footer-social">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="LinkedIn">IN</a>
@@ -192,72 +196,6 @@
 </a>
 
 <script src="script.js"></script>
-<script>
-(function () {
-  function escapeHtml(str) {
-    var d = document.createElement('div');
-    d.textContent = str == null ? '' : str;
-    return d.innerHTML;
-  }
-  function isVideoPath(path) {
-    return /\.(mp4|webm|mov)$/i.test(path);
-  }
-  function thumbHtml(item, fallbackEmoji) {
-    if (item.image) {
-      if (isVideoPath(item.image)) {
-        return '<div class="thumb-block"><video src="' + escapeHtml(item.image) + '" muted loop autoplay playsinline></video></div>';
-      }
-      return '<div class="thumb-block"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '"></div>';
-    }
-    var a = escapeHtml(item.phA || '#4B60AC');
-    var b = escapeHtml(item.phB || '#8A9BE0');
-    return '<div class="thumb-block" style="--ph-a:' + a + ';--ph-b:' + b + ';">' + escapeHtml(item.emoji || fallbackEmoji) + '</div>';
-  }
-
-  fetch('assets/data/articles.json')
-    .then(function (r) { return r.json(); })
-    .then(function (articles) {
-      var grid = document.getElementById('news-grid');
-      var empty = document.getElementById('news-empty');
-      if (!articles.length) { empty.style.display = 'block'; return; }
-      grid.innerHTML = articles.map(function (a) {
-        return '<div class="news-card">' +
-          thumbHtml(a, '📰') +
-          '<div class="body">' +
-            '<span class="date">' + escapeHtml(a.date) + '</span>' +
-            '<h4>' + escapeHtml(a.title) + '</h4>' +
-            '<p>' + escapeHtml(a.excerpt) + '</p>' +
-            '<a href="article.html?slug=' + encodeURIComponent(a.slug) + '" class="rlink">Baca selengkapnya →</a>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-    })
-    .catch(function () { document.getElementById('news-empty').style.display = 'block'; });
-
-  fetch('assets/data/events.json')
-    .then(function (r) { return r.json(); })
-    .then(function (events) {
-      var grid = document.getElementById('event-grid');
-      var empty = document.getElementById('events-empty');
-      if (!events.length) { empty.style.display = 'block'; return; }
-      grid.innerHTML = events.map(function (e) {
-        var cta = e.ctaUrl
-          ? '<a href="' + escapeHtml(e.ctaUrl) + '" target="_blank" rel="noopener" class="rlink">' + escapeHtml(e.ctaLabel || 'Daftar sekarang →') + '</a>'
-          : '<span class="rlink">' + escapeHtml(e.ctaLabel || 'Daftar sekarang →') + '</span>';
-        return '<div class="event-card">' +
-          thumbHtml(e, '📅') +
-          '<div class="body">' +
-            '<span class="date">' + escapeHtml(e.date) + '</span>' +
-            '<h4>' + escapeHtml(e.title) + '</h4>' +
-            '<div class="evmeta"><span>📍 ' + escapeHtml(e.location) + '</span><span>🕒 ' + escapeHtml(e.duration) + '</span></div>' +
-            '<p>' + escapeHtml(e.excerpt) + '</p>' +
-            cta +
-          '</div>' +
-        '</div>';
-      }).join('');
-    })
-    .catch(function () { document.getElementById('events-empty').style.display = 'block'; });
-})();
-</script>
+<script src="/assets/js/news-events.js"></script>
 </body>
 </html>

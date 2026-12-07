@@ -2726,3 +2726,93 @@ section, #contact, #cta-banner { scroll-margin-top: 90px; }
 @media (max-width: 720px) {
   .v31-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* ============================================
+   ACCESSIBILITY, FORMS & LEGAL PAGES
+   ============================================ */
+
+/* The company-profile button only shows once SITE_CONFIG points at a real video */
+.hero-video-btn.gitem[hidden] { display: none; }
+
+/* Hero spacers (used to be inline styles) */
+.sp-60 { height: 60px; }
+.sp-10 { height: 10px; }
+
+/* Skip link: off-screen until a keyboard user tabs onto it */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; }
+#main-content:focus { outline: none; }
+
+/* Visible keyboard focus where a component doesn't define its own */
+:where(a, button, [role="button"], summary):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Footer: privacy link; social icons stay hidden until they point at a real profile */
+.footer-bottom > span a { color: rgba(255,255,255,0.62); text-decoration: underline; text-underline-offset: 3px; }
+.footer-bottom > span a:hover { color: var(--coral); }
+.footer-social a[href="#"] { display: none; }
+
+/* Contact form: consent, honeypot, error message */
+.field-consent .consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.field-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 1px;
+  padding: 0;
+  accent-color: var(--indigo);
+}
+.field-consent a { color: var(--indigo); text-decoration: underline; }
+.hp-field {
+  position: absolute !important;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-error {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #FDECEC;
+  color: #8A1F1F;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.form-error a { color: inherit; font-weight: 700; text-decoration: underline; }
+.form-error[hidden] { display: none; }
+
+/* Legal pages (privacy policy) */
+.legal { max-width: 780px; }
+.legal .legal-updated { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); margin-bottom: 22px; }
+.legal h2 { font-family: var(--display); font-size: 22px; color: var(--navy); margin: 38px 0 12px; }
+.legal p, .legal li { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+.legal p { margin-bottom: 14px; }
+.legal ul { padding-left: 22px; margin: 6px 0 16px; }
+.legal li { margin-bottom: 6px; }
+.legal a { color: var(--indigo); text-decoration: underline; }

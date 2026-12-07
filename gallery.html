@@ -14,8 +14,10 @@
 <meta property="og:title" content="Galeri — NUFA Global Education">
 <meta property="og:description" content="Dokumentasi foto dan video kegiatan English Camp, Immersion, dan kelas Native English Speaker NUFA Global Education.">
 <meta property="og:url" content="https://www.nufaglobaledu.com/gallery">
-<meta property="og:image" content="https://www.nufaglobaledu.com/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.nufaglobaledu.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 
 <link rel="icon" href="assets/logo.png" type="image/png">
@@ -45,6 +47,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
 <div id="nufa-bumper" aria-hidden="true">
   <div class="bumper-ring"></div>
@@ -55,7 +58,7 @@
 <header id="navbar">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="assets/logo.png" alt="NUFA Global Education"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-nav">
       <div class="nav-item"><a href="/">Beranda</a></div>
       <div class="nav-item has-dropdown">
         <a href="/about">Tentang ▾</a>
@@ -90,13 +93,14 @@
     </nav>
     <div class="nav-cta">
       <div class="lang-switch"><a href="/gallery" class="active">ID</a><a href="/en/gallery">EN</a></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
       <a href="/contact" class="btn btn-primary">Konsultasi Gratis</a>
     </div>
   </div>
 </header>
+<span id="main-content" tabindex="-1"></span>
 
 
 <section class="page-hero">
@@ -241,7 +245,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 PT NUFA Global Education. All rights reserved.</span>
+      <span>© 2026 PT NUFA Global Education. All rights reserved. · <a href="/privacy-policy">Kebijakan Privasi</a></span>
       <div class="footer-social">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="LinkedIn">IN</a>

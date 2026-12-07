@@ -20,6 +20,18 @@ if (!file_exists($configPath)) {
 }
 $ADMIN_CONFIG = require $configPath;
 
+require_once __DIR__ . '/../../lib/ratelimit.php';
+
+// Failed logins are counted per IP (not per session, which an attacker can simply discard).
+const LOGIN_BUCKET = 'admin-login';
+const LOGIN_MAX_FAILURES = 8;
+const LOGIN_WINDOW_SECONDS = 900;
+
+function login_locked(): bool
+{
+    return rl_blocked(LOGIN_BUCKET, LOGIN_MAX_FAILURES, LOGIN_WINDOW_SECONDS);
+}
+
 function is_logged_in(): bool
 {
     return !empty($_SESSION['admin_logged_in']);
@@ -36,23 +48,23 @@ function attempt_login(string $username, string $password): bool
 {
     global $ADMIN_CONFIG;
 
-    // Small delay + attempt cap to blunt brute-force guessing.
-    $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
-    if ($_SESSION['login_attempts'] > 20) {
-        sleep(3);
-    }
-
-    if (!hash_equals($ADMIN_CONFIG['username'], $username)) {
-        return false;
-    }
-    if (!password_verify($password, $ADMIN_CONFIG['password_hash'])) {
+    if (login_locked()) {
         return false;
     }
 
+    // Always run both checks so a wrong username takes as long as a wrong password.
+    $userOk = hash_equals((string) $ADMIN_CONFIG['username'], $username);
+    $passOk = password_verify($password, (string) $ADMIN_CONFIG['password_hash']);
+    if (!($userOk && $passOk)) {
+        rl_hit(LOGIN_BUCKET, LOGIN_WINDOW_SECONDS);
+        usleep(400000);
+        return false;
+    }
+
+    rl_reset(LOGIN_BUCKET);
     session_regenerate_id(true);
     $_SESSION['admin_logged_in'] = true;
     $_SESSION['admin_username'] = $username;
-    unset($_SESSION['login_attempts']);
     return true;
 }
 

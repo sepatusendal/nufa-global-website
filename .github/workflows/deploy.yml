@@ -1,19 +1,42 @@
 name: Deploy to cPanel
 
+# Pushes to main ask cPanel (Git Version Control) to pull and deploy. It only runs when the three
+# secrets below exist; without them the job ends with a notice instead of a red X, and the site is
+# deployed by hand: cPanel -> Git Version Control -> Manage -> Update from Remote -> Deploy HEAD Commit.
+#
+# Secrets: CPANEL_HOST (e.g. server.example.com), CPANEL_USER, CPANEL_API_TOKEN (cPanel -> Manage API Tokens)
+
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+      CPANEL_USER: ${{ secrets.CPANEL_USER }}
+      CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
     steps:
-      - name: Pull latest commit in cPanel
+      - name: Check deploy secrets
+        id: gate
         run: |
-          curl -sS -f -H "Authorization: cpanel ${{ secrets.CPANEL_USER }}:${{ secrets.CPANEL_API_TOKEN }}" \
-            "https://${{ secrets.CPANEL_HOST }}:2083/execute/VersionControl/update?repository_root=/home/${{ secrets.CPANEL_USER }}/repositories/nufa-global-website"
+          if [ -z "$CPANEL_HOST" ] || [ -z "$CPANEL_USER" ] || [ -z "$CPANEL_API_TOKEN" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::cPanel secrets are not set, so auto-deploy was skipped. Deploy from cPanel -> Git Version Control."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pull latest commit in cPanel
+        if: steps.gate.outputs.configured == 'true'
+        run: |
+          curl -sS -f -H "Authorization: cpanel $CPANEL_USER:$CPANEL_API_TOKEN" \
+            "https://$CPANEL_HOST:2083/execute/VersionControl/update?repository_root=/home/$CPANEL_USER/repositories/nufa-global-website"
 
       - name: Deploy HEAD commit via .cpanel.yml
+        if: steps.gate.outputs.configured == 'true'
         run: |
-          curl -sS -f -H "Authorization: cpanel ${{ secrets.CPANEL_USER }}:${{ secrets.CPANEL_API_TOKEN }}" \
-            "https://${{ secrets.CPANEL_HOST }}:2083/execute/VersionControl/deploy?repository_root=/home/${{ secrets.CPANEL_USER }}/repositories/nufa-global-website"
+          curl -sS -f -H "Authorization: cpanel $CPANEL_USER:$CPANEL_API_TOKEN" \
+            "https://$CPANEL_HOST:2083/execute/VersionControl/deploy?repository_root=/home/$CPANEL_USER/repositories/nufa-global-website"

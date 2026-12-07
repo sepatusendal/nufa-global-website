@@ -35,9 +35,32 @@ document.addEventListener('DOMContentLoaded', function () {
   var CONFIG = window.SITE_CONFIG || {};
   var heroVideo = document.getElementById('hero-video');
   if (heroVideo && CONFIG.heroVideoPoster) heroVideo.setAttribute('poster', CONFIG.heroVideoPoster);
+  /* The company-profile button stays hidden (see the `hidden` attribute in the HTML) until
+     SITE_CONFIG.companyProfileVideoUrl points at a real video. */
   var heroVideoBtn = document.querySelector('.hero-video-btn');
   if (heroVideoBtn && CONFIG.companyProfileVideoUrl) {
     heroVideoBtn.dataset.src = CONFIG.companyProfileVideoUrl;
+    heroVideoBtn.hidden = false;
+  }
+
+  /* Optional cookie-less analytics (Plausible). Off unless SITE_CONFIG.plausibleDomain is set.
+     Besides page views it records WhatsApp link clicks and contact-form submits. */
+  function track(eventName) {
+    if (typeof window.plausible === 'function') window.plausible(eventName);
+  }
+  if (CONFIG.plausibleDomain) {
+    window.plausible = window.plausible || function () {
+      (window.plausible.q = window.plausible.q || []).push(arguments);
+    };
+    var plausibleScript = document.createElement('script');
+    plausibleScript.defer = true;
+    plausibleScript.src = 'https://plausible.io/js/script.js';
+    plausibleScript.setAttribute('data-domain', CONFIG.plausibleDomain);
+    document.head.appendChild(plausibleScript);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null;
+      if (a) track('WhatsApp Click');
+    });
   }
 
   /* Hero stat numbers count up from 0 on load, instead of just appearing */
@@ -80,8 +103,13 @@ document.addEventListener('DOMContentLoaded', function () {
      and SITE_CONFIG.heroVideoUrl can override it. */
   if (heroVideo) {
     var heroVideoStarted = false;
+    // Visitors who asked for less motion, or turned on data-saver, keep the still poster
+    // instead of downloading and autoplaying the clip.
+    var lowPower = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+      (navigator.connection && navigator.connection.saveData);
     var startHeroVideo = function () {
       if (heroVideoStarted) return;
+      if (lowPower) { heroVideoStarted = true; return; }
       var heroSource = heroVideo.querySelector('source');
       var heroUrl = CONFIG.heroVideoUrl || (heroSource && heroSource.getAttribute('data-src'));
       if (!heroUrl) {
@@ -130,8 +158,18 @@ document.addEventListener('DOMContentLoaded', function () {
   /* Mobile nav toggle */
   var toggle = document.getElementById('nav-toggle');
   if (toggle) {
+    var setNavOpen = function (open) {
+      navbar.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
     toggle.addEventListener('click', function () {
-      navbar.classList.toggle('open');
+      setNavOpen(!navbar.classList.contains('open'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navbar.classList.contains('open')) {
+        setNavOpen(false);
+        toggle.focus();
+      }
     });
     var dropdownParentLinks = [];
     document.querySelectorAll('.nav-item.has-dropdown > a').forEach(function (parentLink) {
@@ -145,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     document.querySelectorAll('.nav-links a').forEach(function (link) {
       if (dropdownParentLinks.indexOf(link) !== -1) return;
-      link.addEventListener('click', function () { navbar.classList.remove('open'); });
+      link.addEventListener('click', function () { setNavOpen(false); });
     });
   }
 
@@ -258,8 +296,26 @@ document.addEventListener('DOMContentLoaded', function () {
   var lbTitle = document.getElementById('lb-title');
   var lbCat = document.getElementById('lb-cat');
   var lbClose = document.getElementById('lightbox-close');
+  var lbOpener = null;
+
+  /* Make the lightbox a proper modal dialog: announced by screen readers, focus moves in
+     when it opens and goes back to the card that opened it when it closes. */
+  if (lightbox) {
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', IS_EN ? 'Media viewer' : 'Penampil media');
+  }
+  if (lbClose && !lbClose.getAttribute('aria-label')) lbClose.setAttribute('aria-label', IS_EN ? 'Close' : 'Tutup');
 
   gitems.forEach(function (item) {
+    // Cards that are not real buttons need to be reachable and operable from the keyboard.
+    if (item.tagName !== 'BUTTON') {
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+      });
+    }
     item.addEventListener('click', function () {
       var type = item.dataset.type;
       var src = item.dataset.src;
@@ -292,14 +348,32 @@ document.addEventListener('DOMContentLoaded', function () {
       lbTitle.textContent = title;
       lbCat.textContent = cat;
       lightbox.classList.add('open');
+      lbOpener = item;
+      // The overlay fades in via `visibility`, so the close button cannot take focus in the same tick.
+      if (lbClose) setTimeout(function () { lbClose.focus(); }, 60);
     });
   });
 
   function closeLightbox() {
+    if (!lightbox) return;
+    var wasOpen = lightbox.classList.contains('open');
     lightbox.classList.remove('open');
     lbMedia.innerHTML = '';
     lbMedia.style.backgroundImage = 'none';
+    if (wasOpen && lbOpener && lbOpener.focus) lbOpener.focus();
+    lbOpener = null;
   }
+  // Keep Tab inside the open lightbox.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !lightbox || !lightbox.classList.contains('open')) return;
+    var focusables = lightbox.querySelectorAll('button, [href], video[controls], [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (!lightbox.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lightbox) {
     lightbox.addEventListener('click', function (e) {
@@ -310,7 +384,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key === 'Escape') closeLightbox();
   });
 
-  /* Contact form -> submits into a Google Form (responses land in a Google Sheet) */
+  /* Contact form.
+     Primary path: POST to /contact-submit.php, which relays the lead to the Google Form (responses
+     land in a Google Sheet) from the server, so it can see whether Google really accepted it, and
+     falls back to an email to info@ when it did not.
+     If that script is not reachable (not deployed yet, or the request itself fails) the browser posts
+     straight to the Google Form like before, and finally falls back to a prefilled mailto. */
   var GFORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeMpeguYKku3eV5gwkPiqJTHhLPUtqBGFvv7dIiLC0PnTb4hA/formResponse';
   var GFORM_ENTRIES = {
     name: 'entry.191453223',
@@ -320,64 +399,122 @@ document.addEventListener('DOMContentLoaded', function () {
     interest: 'entry.563354993',
     message: 'entry.1179613016'
   };
+  var RELAY_URL = '/contact-submit.php';
 
   var form = document.getElementById('contact-form');
   if (form) {
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var originalBtnText = submitBtn.textContent;
+
+    var formError = document.createElement('p');
+    formError.className = 'form-error';
+    formError.setAttribute('role', 'alert');
+    formError.hidden = true;
+    submitBtn.parentNode.insertBefore(formError, submitBtn.nextSibling);
+
+    var resetButton = function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    };
+    var showSuccess = function () {
+      form.reset();
+      resetButton();
+      formError.hidden = true;
+      track('Contact Form Submit');
+      var successPanel = document.getElementById('form-success');
+      if (successPanel) {
+        form.style.display = 'none';
+        successPanel.classList.remove('show');
+        void successPanel.offsetWidth; /* restart animation on repeat submits */
+        successPanel.classList.add('show');
+      }
+    };
+    var showFailure = function (reason) {
+      resetButton();
+      var tooMany = reason === 'rate';
+      formError.innerHTML = IS_EN
+        ? (tooMany ? 'Too many requests from this connection. Please wait a few minutes, or reach us on ' : 'Sorry, your request could not be sent. Please try again, or reach us on ') +
+          '<a href="https://wa.me/628111198223" target="_blank" rel="noopener">WhatsApp</a> or <a href="mailto:info@nufaglobaledu.com">email</a>.'
+        : (tooMany ? 'Terlalu banyak permintaan dari koneksi ini. Tunggu beberapa menit, atau hubungi kami lewat ' : 'Maaf, permintaan belum terkirim. Coba lagi, atau hubungi kami lewat ') +
+          '<a href="https://wa.me/628111198223" target="_blank" rel="noopener">WhatsApp</a> atau <a href="mailto:info@nufaglobaledu.com">email</a>.';
+      formError.hidden = false;
+    };
+    var sendToGoogleForm = function (v) {
+      var data = new FormData();
+      data.append(GFORM_ENTRIES.name, v.name);
+      data.append(GFORM_ENTRIES.school, v.school);
+      data.append(GFORM_ENTRIES.email, v.email);
+      data.append(GFORM_ENTRIES.phone, v.phone);
+      data.append(GFORM_ENTRIES.interest, v.interest);
+      data.append(GFORM_ENTRIES.message, v.message);
+      return fetch(GFORM_ACTION, { method: 'POST', mode: 'no-cors', body: data });
+    };
+    var openMailto = function (v) {
+      var subject = encodeURIComponent((IS_EN ? 'Program Consultation — ' : 'Konsultasi Program — ') + (v.school || v.name));
+      var body = encodeURIComponent(
+        IS_EN
+          ? 'Name: ' + v.name + '\n' +
+            'School/Institution: ' + v.school + '\n' +
+            'Email: ' + v.email + '\n' +
+            'Phone/WA: ' + v.phone + '\n' +
+            'Program of interest: ' + v.interest + '\n\n' +
+            'Message:\n' + v.message
+          : 'Nama: ' + v.name + '\n' +
+            'Sekolah/Institusi: ' + v.school + '\n' +
+            'Email: ' + v.email + '\n' +
+            'No. HP/WA: ' + v.phone + '\n' +
+            'Program yang diminati: ' + v.interest + '\n\n' +
+            'Pesan:\n' + v.message
+      );
+      window.location.href = 'mailto:info@nufaglobaledu.com?subject=' + subject + '&body=' + body;
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = document.getElementById('f-name').value.trim();
-      var school = document.getElementById('f-school').value.trim();
-      var email = document.getElementById('f-email').value.trim();
-      var phone = document.getElementById('f-phone').value.trim();
-      var interest = document.getElementById('f-interest').value;
-      var message = document.getElementById('f-message').value.trim();
+      var consent = document.getElementById('f-consent');
+      var honeypot = document.getElementById('f-website');
+      var v = {
+        name: document.getElementById('f-name').value.trim(),
+        school: document.getElementById('f-school').value.trim(),
+        email: document.getElementById('f-email').value.trim(),
+        phone: document.getElementById('f-phone').value.trim(),
+        interest: document.getElementById('f-interest').value,
+        message: document.getElementById('f-message').value.trim(),
+        consent: consent ? consent.checked : true,
+        website: honeypot ? honeypot.value : '',
+        lang: IS_EN ? 'en' : 'id'
+      };
 
-      var submitBtn = form.querySelector('button[type="submit"]');
-      var originalBtnText = submitBtn.textContent;
+      // Hidden "Website" field: people never fill it in, bots usually do. Pretend it worked, send nothing.
+      if (v.website) { showSuccess(); return; }
+
       submitBtn.disabled = true;
       submitBtn.textContent = IS_EN ? 'Sending...' : 'Mengirim...';
+      formError.hidden = true;
 
-      var data = new FormData();
-      data.append(GFORM_ENTRIES.name, name);
-      data.append(GFORM_ENTRIES.school, school);
-      data.append(GFORM_ENTRIES.email, email);
-      data.append(GFORM_ENTRIES.phone, phone);
-      data.append(GFORM_ENTRIES.interest, interest);
-      data.append(GFORM_ENTRIES.message, message);
-
-      fetch(GFORM_ACTION, { method: 'POST', mode: 'no-cors', body: data })
-        .then(function () {
-          form.reset();
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-          var successPanel = document.getElementById('form-success');
-          if (successPanel) {
-            form.style.display = 'none';
-            successPanel.classList.remove('show');
-            void successPanel.offsetWidth; /* restart animation on repeat submits */
-            successPanel.classList.add('show');
-          }
+      fetch(RELAY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(v)
+      })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            var json = null;
+            try { json = JSON.parse(t); } catch (err) { /* not JSON: relay missing or broken */ }
+            return json;
+          });
+        })
+        .then(function (json) {
+          if (json && json.ok) { showSuccess(); return; }
+          // The server answered and refused it (bad input, rate limit): tell the visitor.
+          if (json && json.ok === false && json.error !== 'delivery') { showFailure(json.error); return; }
+          // Relay missing, broken, or unable to deliver by any route: use the direct fallback below.
+          throw new Error('relay unavailable');
         })
         .catch(function () {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-          var subject = encodeURIComponent((IS_EN ? 'Program Consultation — ' : 'Konsultasi Program — ') + (school || name));
-          var body = encodeURIComponent(
-            IS_EN
-              ? 'Name: ' + name + '\n' +
-                'School/Institution: ' + school + '\n' +
-                'Email: ' + email + '\n' +
-                'Phone/WA: ' + phone + '\n' +
-                'Program of interest: ' + interest + '\n\n' +
-                'Message:\n' + message
-              : 'Nama: ' + name + '\n' +
-                'Sekolah/Institusi: ' + school + '\n' +
-                'Email: ' + email + '\n' +
-                'No. HP/WA: ' + phone + '\n' +
-                'Program yang diminati: ' + interest + '\n\n' +
-                'Pesan:\n' + message
-          );
-          window.location.href = 'mailto:info@nufaglobaledu.com?subject=' + subject + '&body=' + body;
+          sendToGoogleForm(v)
+            .then(showSuccess)
+            .catch(function () { resetButton(); openMailto(v); });
         });
     });
 

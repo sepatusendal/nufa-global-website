@@ -12,28 +12,31 @@ yang sesuai, lalu upload ulang ke Rumahweb. Tidak perlu edit kode apa pun.
 
 ## 0. Ganti Video Lewat URL (tanpa upload ulang file)
 
-Buka `assets/site-config.js` — ada 3 field yang bisa diisi dengan **path lokal
+Buka `assets/site-config.js` — field di dalamnya bisa diisi **path lokal
 atau URL video dari mana saja** (link langsung ke file .mp4, misalnya dari
 CDN/hosting lain):
 
 ```js
 window.SITE_CONFIG = {
-  heroVideoUrl: 'assets/video/hero-loop.mp4',       // atau: 'https://domain-lain.com/video.mp4'
-  heroVideoPoster: 'assets/hero-poster.jpg',
-  companyProfileVideoUrl: 'assets/video/company-profile.mp4',
+  heroVideoUrl: '/assets/video/hero-loop.mp4',     // atau: 'https://domain-lain.com/video.mp4'
+  heroVideoPoster: '/assets/hero-poster.jpg',
+  companyProfileVideoUrl: '',                      // kosong = tombol "Tonton Video Profil" disembunyikan
+  plausibleDomain: '',                             // isi domain untuk menyalakan analytics Plausible
 };
 ```
 
-Tinggal edit nilainya, simpan, lalu upload ulang **file ini saja** ke
-Rumahweb — tidak perlu sentuh HTML sama sekali. Berguna kalau kamu mau
-gonta-ganti video hero dengan cepat tanpa upload file besar berkali-kali.
+Tinggal edit nilainya, simpan, lalu upload ulang **file ini saja** — tidak perlu
+sentuh HTML sama sekali. Catatan: URL video dari domain lain tetap diizinkan oleh
+Content-Security-Policy di `.htaccess` (`media-src https:`), tapi script/host baru
+untuk hal lain harus ditambahkan di sana.
 
 ---
 
 ## 1. Video Hero (background sinematik di Beranda)
 
 Taruh di: `assets/video/hero-loop.mp4`
-Taruh juga: `assets/hero-poster.jpg` (gambar diam yang tampil sebelum video loading)
+Taruh juga: `assets/hero-poster.jpg` (gambar diam yang tampil sebelum video loading, dan tetap
+dipakai untuk pengunjung yang mematikan animasi / menyalakan hemat data)
 
 Rekomendasi konten (gaya Apple/Stripe/EdTech modern — sinematik, bukan raw footage):
 - Cuplikan suasana kelas, siswa presentasi bahasa Inggris, guru native mengajar,
@@ -47,8 +50,9 @@ Rekomendasi konten (gaya Apple/Stripe/EdTech modern — sinematik, bukan raw foo
   footage asalnya terang/berwarna-warni
 
 Juga ada tombol **"Tonton Video Profil"** di hero yang membuka video terpisah
-lewat lightbox: taruh video company profile (durasi lebih panjang, boleh ada
-narasi/musik) di `assets/video/company-profile.mp4`.
+lewat lightbox. Tombol ini **tersembunyi sampai ada videonya**: taruh video company
+profile (durasi lebih panjang, boleh ada narasi/musik) di `assets/video/company-profile.mp4`,
+lalu isi `companyProfileVideoUrl` di `assets/site-config.js` dengan `'/assets/video/company-profile.mp4'`.
 
 Kalau file-file ini belum ada, hero otomatis tampil dengan efek aurora
 gradient bergerak (tanpa video) — tetap terlihat premium, tidak kosong/error.
