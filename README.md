@@ -31,7 +31,7 @@ The public site is a static, no-framework HTML/CSS/JS site, in Indonesian (root)
 │   ├── site-config.js               # swap hero video / poster / analytics without touching HTML
 │   ├── js/                          # news-events.js, article.js (render the JSON content)
 │   ├── data/articles.json, events.json   # content managed from the admin
-│   ├── video/, gallery/, logo.png, hero-poster.jpg, og-default.jpg
+│   ├── video/, gallery/, logo.png, og-default.jpg
 ├── kelola-hj5o1d/                   # content admin (needs config.php, see config.sample.php)
 ├── nge-employee-ob/                 # employee onboarding portal
 ├── scripts/                         # check-site.py, stamp-assets.py, update-sitemap.py
