@@ -6,6 +6,9 @@ ONBOARDING-RIAN-BRIEF.md
 # Employee accounts (password hashes) and uploaded internal memo files must
 # never be public — this repo is a public GitHub repo.
 assets/data/employees.json
+assets/data/memos.json
+assets/data/*.lock
+assets/data/*.tmp
 memo-storage/*
 !memo-storage/.htaccess
 !memo-storage/.gitkeep

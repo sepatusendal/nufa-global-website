@@ -13,11 +13,12 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header id="navbar">
   <div class="nav-inner">
     <a href="/en/" class="nav-logo"><img src="/assets/logo.png" alt="NUFA Global Education"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-nav">
       <div class="nav-item"><a href="/en/">Home</a></div>
       <div class="nav-item has-dropdown">
         <a href="/en/about">About ▾</a>
@@ -52,13 +53,14 @@
     </nav>
     <div class="nav-cta">
       <div class="lang-switch"><a href="/404.html">ID</a><a href="/en/404.html" class="active">EN</a></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
       <a href="/en/contact" class="btn btn-primary">Free Consultation</a>
     </div>
   </div>
 </header>
+<span id="main-content" tabindex="-1"></span>
 
 <section class="page-hero">
   <div class="wrap" style="text-align:center;">
@@ -110,7 +112,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 PT NUFA Global Education. All rights reserved.</span>
+      <span>© 2026 PT NUFA Global Education. All rights reserved. · <a href="/en/privacy-policy">Privacy Policy</a></span>
       <div class="footer-social">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="LinkedIn">IN</a>

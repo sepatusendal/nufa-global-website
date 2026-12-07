@@ -47,6 +47,16 @@ RewriteRule ^([^.]+)$ $1.html [NC,L]
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+  # Content-Security-Policy for the public pages only (the PHP admin/portal screens are not .html and
+  # keep their own markup). Scripts must come from this site; the only other script host allowed is
+  # Plausible, which stays idle until SITE_CONFIG.plausibleDomain is filled in. Inline styles are
+  # still allowed because the pages use style="" attributes. If a new third-party service is added
+  # (embed, widget, fonts, analytics) its host has to be added here or the browser will block it.
+  <FilesMatch "\.html$">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://docs.google.com https://plausible.io; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-ancestors 'self'"
+  </FilesMatch>
 </IfModule>
 
 # Compress text-based assets so pages load faster (helps Core Web Vitals /

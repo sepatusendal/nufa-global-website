@@ -14,8 +14,10 @@
 <meta property="og:title" content="Gallery — NUFA Global Education">
 <meta property="og:description" content="Photo and video documentation of English Camp, Immersion, and Native English Speaker class activities at NUFA Global Education.">
 <meta property="og:url" content="https://www.nufaglobaledu.com/en/gallery">
-<meta property="og:image" content="https://www.nufaglobaledu.com/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.nufaglobaledu.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 
 <link rel="icon" href="/assets/logo.png" type="image/png">
@@ -45,6 +47,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <div id="nufa-bumper" aria-hidden="true">
   <div class="bumper-ring"></div>
@@ -55,7 +58,7 @@
 <header id="navbar">
   <div class="nav-inner">
     <a href="/en/" class="nav-logo"><img src="/assets/logo.png" alt="NUFA Global Education"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-nav">
       <div class="nav-item"><a href="/en/">Home</a></div>
       <div class="nav-item has-dropdown">
         <a href="/en/about">About ▾</a>
@@ -90,13 +93,14 @@
     </nav>
     <div class="nav-cta">
       <div class="lang-switch"><a href="/gallery">ID</a><a href="/en/gallery" class="active">EN</a></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
       <a href="/en/contact" class="btn btn-primary">Free Consultation</a>
     </div>
   </div>
 </header>
+<span id="main-content" tabindex="-1"></span>
 
 
 <section class="page-hero">
@@ -241,7 +245,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 PT NUFA Global Education. All rights reserved.</span>
+      <span>© 2026 PT NUFA Global Education. All rights reserved. · <a href="/en/privacy-policy">Privacy Policy</a></span>
       <div class="footer-social">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="LinkedIn">IN</a>

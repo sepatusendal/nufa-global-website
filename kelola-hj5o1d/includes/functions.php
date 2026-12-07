@@ -24,16 +24,24 @@ function write_json_file(string $path, array $data): bool
     if ($json === false) {
         return false;
     }
-    $tmp = $path . '.tmp';
-    $fh = fopen($tmp, 'w');
-    if (!$fh) {
+
+    // One writer at a time (the lock lives on a separate file because the data file itself is
+    // swapped by rename), and a unique temp name so two saves can never share a half-written file.
+    $lock = @fopen($path . '.lock', 'c');
+    if (!$lock) {
         return false;
     }
-    flock($fh, LOCK_EX);
-    fwrite($fh, $json . "\n");
-    flock($fh, LOCK_UN);
-    fclose($fh);
-    return rename($tmp, $path);
+    flock($lock, LOCK_EX);
+
+    $tmp = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    $ok = file_put_contents($tmp, $json . "\n") !== false && rename($tmp, $path);
+    if (!$ok && is_file($tmp)) {
+        @unlink($tmp);
+    }
+
+    flock($lock, LOCK_UN);
+    fclose($lock);
+    return $ok;
 }
 
 function read_articles(): array
@@ -179,8 +187,42 @@ function find_by_slug(array $items, string $slug): ?array
 
 const MEDIA_IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
 const MEDIA_VIDEO_EXT = ['mp4', 'webm', 'mov'];
+const MEDIA_IMAGE_MIME = [
+    'jpg' => ['image/jpeg'],
+    'jpeg' => ['image/jpeg'],
+    'png' => ['image/png'],
+    'webp' => ['image/webp'],
+    'gif' => ['image/gif'],
+];
 const MEDIA_IMAGE_MAX_BYTES = 8 * 1024 * 1024;
 const MEDIA_VIDEO_MAX_BYTES = 60 * 1024 * 1024;
+
+/**
+ * Checks the real content of an upload, not just its extension: a photo must be a decodable image of
+ * the type its extension claims, a video must be detected as video. When PHP's fileinfo extension is
+ * missing the check is skipped and the extension allow-list is all that applies.
+ */
+function media_content_matches(string $tmpPath, string $ext, bool $isImage): bool
+{
+    if (!function_exists('finfo_open')) {
+        return true;
+    }
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    if (!$finfo) {
+        return true;
+    }
+    $mime = finfo_file($finfo, $tmpPath);
+    finfo_close($finfo);
+    if (!is_string($mime)) {
+        return false;
+    }
+
+    if ($isImage) {
+        return in_array($mime, MEDIA_IMAGE_MIME[$ext] ?? [], true) && @getimagesize($tmpPath) !== false;
+    }
+    // Some libmagic builds label unusual MP4/MOV brands as octet-stream, so allow that too.
+    return strpos($mime, 'video/') === 0 || $mime === 'application/octet-stream';
+}
 
 /**
  * Handles an optional uploaded file for $_FILES[$fieldName].
@@ -205,6 +247,10 @@ function handle_media_upload(string $fieldName, string $slugHint): array
 
     if (!$isImage && !$isVideo) {
         return ['error' => 'Format file "' . $ext . '" tidak didukung. Pakai foto (jpg/png/webp/gif) atau video (mp4/webm/mov).'];
+    }
+
+    if (!media_content_matches($file['tmp_name'], $ext, $isImage)) {
+        return ['error' => 'Isi file tidak cocok dengan formatnya (.' . $ext . '). Pakai foto/video asli, bukan file yang diganti ekstensinya.'];
     }
 
     $maxBytes = $isImage ? MEDIA_IMAGE_MAX_BYTES : MEDIA_VIDEO_MAX_BYTES;

@@ -13,8 +13,10 @@
 <meta property="og:title" id="og-title" content="News — NUFA Global Education">
 <meta property="og:description" id="og-description" content="News and insights from NUFA Global Education — English Camp, teacher webinars, and immersion info sessions.">
 <meta property="og:url" id="og-url" content="https://www.nufaglobaledu.com/en/news-events">
-<meta property="og:image" id="og-image" content="https://www.nufaglobaledu.com/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" id="og-image" content="https://www.nufaglobaledu.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" id="twitter-title" content="News — NUFA Global Education">
 <meta name="twitter:description" id="twitter-description" content="News and insights from NUFA Global Education — English Camp, teacher webinars, and immersion info sessions.">
 
@@ -25,11 +27,12 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header id="navbar">
   <div class="nav-inner">
     <a href="/en/" class="nav-logo"><img src="/assets/logo.png" alt="NUFA Global Education"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-nav">
       <div class="nav-item"><a href="/en/">Home</a></div>
       <div class="nav-item has-dropdown">
         <a href="/en/about">About ▾</a>
@@ -64,13 +67,14 @@
     </nav>
     <div class="nav-cta">
       <div class="lang-switch"><a href="/news-events" id="lang-switch-id">ID</a><a href="/en/news-events" class="active">EN</a></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
       <a href="/en/contact" class="btn btn-primary">Free Consultation</a>
     </div>
   </div>
 </header>
+<span id="main-content" tabindex="-1"></span>
 
 
 <section class="page-hero">
@@ -147,7 +151,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 PT NUFA Global Education. All rights reserved.</span>
+      <span>© 2026 PT NUFA Global Education. All rights reserved. · <a href="/en/privacy-policy">Privacy Policy</a></span>
       <div class="footer-social">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="LinkedIn">IN</a>
@@ -165,116 +169,6 @@
 </a>
 
 <script src="/script.js"></script>
-<script>
-(function () {
-  function qs(name) {
-    return new URLSearchParams(window.location.search).get(name);
-  }
-  function escapeHtml(str) {
-    var d = document.createElement('div');
-    d.textContent = str;
-    return d.innerHTML;
-  }
-  function resolveMediaPath(path) {
-    if (/^(https?:)?\/\//i.test(path) || path.charAt(0) === '/') return path;
-    return '/' + path;
-  }
-  function toIsoDate(dateStr) {
-    if (!dateStr) return '';
-    var d = new Date(dateStr);
-    if (isNaN(d.getTime())) return '';
-    var mm = String(d.getMonth() + 1).padStart(2, '0');
-    var dd = String(d.getDate()).padStart(2, '0');
-    return d.getFullYear() + '-' + mm + '-' + dd;
-  }
-
-  var slug = qs('slug');
-  var thumbEl = document.getElementById('art-thumb');
-  var bodyEl = document.getElementById('art-body');
-  var notFoundEl = document.getElementById('art-notfound');
-
-  fetch('/assets/data/articles.json')
-    .then(function (r) { return r.json(); })
-    .then(function (articles) {
-      var art = articles.find(function (a) { return a.slug === slug; });
-      if (!art) {
-        thumbEl.style.display = 'none';
-        bodyEl.style.display = 'none';
-        notFoundEl.style.display = 'block';
-        return;
-      }
-
-      var title = art.title_en || art.title;
-      var excerpt = art.excerpt_en || art.excerpt;
-      var category = art.category_en || art.category || 'News';
-      var date = art.date_en || art.date;
-      var content = (art.content_en && art.content_en.length ? art.content_en : art.content) || [];
-
-      var pageTitle = title + ' — NUFA Global Education';
-      var desc = excerpt || title;
-      var canonicalUrl = 'https://www.nufaglobaledu.com/en/article?slug=' + encodeURIComponent(art.slug);
-      var idUrl = 'https://www.nufaglobaledu.com/article?slug=' + encodeURIComponent(art.slug);
-      var imageUrl = art.image
-        ? new URL(resolveMediaPath(art.image), window.location.href).href
-        : 'https://www.nufaglobaledu.com/assets/logo.png';
-
-      document.title = pageTitle;
-      document.getElementById('meta-description').setAttribute('content', desc);
-      document.getElementById('canonical-link').setAttribute('href', canonicalUrl);
-      document.getElementById('hreflang-id').setAttribute('href', idUrl);
-      document.getElementById('hreflang-en').setAttribute('href', canonicalUrl);
-      document.getElementById('hreflang-default').setAttribute('href', idUrl);
-      var langSwitchId = document.getElementById('lang-switch-id');
-      if (langSwitchId) langSwitchId.setAttribute('href', '/article?slug=' + encodeURIComponent(art.slug));
-      document.getElementById('og-title').setAttribute('content', pageTitle);
-      document.getElementById('og-description').setAttribute('content', desc);
-      document.getElementById('og-url').setAttribute('content', canonicalUrl);
-      document.getElementById('og-image').setAttribute('content', imageUrl);
-      document.getElementById('twitter-title').setAttribute('content', pageTitle);
-      document.getElementById('twitter-description').setAttribute('content', desc);
-
-      var ld = document.createElement('script');
-      ld.type = 'application/ld+json';
-      ld.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'NewsArticle',
-        headline: title,
-        description: desc,
-        image: [imageUrl],
-        datePublished: toIsoDate(date) || undefined,
-        author: { '@type': 'Organization', name: 'NUFA Global Education' },
-        publisher: {
-          '@type': 'Organization',
-          name: 'NUFA Global Education',
-          logo: { '@type': 'ImageObject', url: 'https://www.nufaglobaledu.com/assets/logo.png' }
-        },
-        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
-      });
-      document.head.appendChild(ld);
-
-      document.getElementById('bc-title').textContent = title;
-      document.getElementById('art-category').textContent = category;
-      document.getElementById('art-title').textContent = title;
-      document.getElementById('art-date').textContent = date || '';
-
-      if (art.image) {
-        thumbEl.innerHTML = '<img src="' + escapeHtml(resolveMediaPath(art.image)) + '" alt="' + escapeHtml(title) + '">';
-      } else {
-        thumbEl.style.setProperty('--ph-a', art.phA || '#4B60AC');
-        thumbEl.style.setProperty('--ph-b', art.phB || '#8A9BE0');
-        thumbEl.textContent = art.emoji || '📰';
-      }
-
-      bodyEl.innerHTML = content.map(function (para) {
-        return '<p>' + escapeHtml(para) + '</p>';
-      }).join('');
-    })
-    .catch(function () {
-      thumbEl.style.display = 'none';
-      bodyEl.style.display = 'none';
-      notFoundEl.style.display = 'block';
-    });
-})();
-</script>
+<script src="/assets/js/article.js"></script>
 </body>
 </html>

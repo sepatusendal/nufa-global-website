@@ -12,10 +12,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $username = trim((string) ($_POST['username'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
-    if (attempt_login($username, $password)) {
+    if (login_locked()) {
+        $error = 'Terlalu banyak percobaan login. Coba lagi dalam 15 menit.';
+    } elseif (attempt_login($username, $password)) {
         redirect('index.php');
+    } else {
+        $error = 'Username atau password salah.';
     }
-    $error = 'Username atau password salah.';
 }
 ?>
 <!DOCTYPE html>

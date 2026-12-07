@@ -33,8 +33,10 @@ if (!is_file($path)) {
     die('File tidak ditemukan di server.');
 }
 
+$downloadName = preg_replace('/[\x00-\x1f"\\\\]/', '_', basename((string) ($memo['original_name'] ?? $storedName)));
 header('Content-Type: application/octet-stream');
-header('Content-Disposition: attachment; filename="' . basename((string) ($memo['original_name'] ?? $storedName)) . '"');
+header('X-Content-Type-Options: nosniff');
+header('Content-Disposition: attachment; filename="' . $downloadName . '"');
 header('Content-Length: ' . (string) filesize($path));
 readfile($path);
 exit;

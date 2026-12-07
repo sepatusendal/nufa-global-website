@@ -1,0 +1,20 @@
+name: Site checks
+
+# Cheap guard rails on every pull request and on main: broken links, missing titles/descriptions,
+# pages that would not be deployed, leftover placeholder text, invalid data files.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check the site
+        run: python scripts/check-site.py

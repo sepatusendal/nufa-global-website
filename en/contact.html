@@ -14,8 +14,10 @@
 <meta property="og:title" content="Contact — NUFA Global Education">
 <meta property="og:description" content="Contact NUFA Global Education for program consultation and school partnerships.">
 <meta property="og:url" content="https://www.nufaglobaledu.com/en/contact">
-<meta property="og:image" content="https://www.nufaglobaledu.com/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.nufaglobaledu.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 
 <link rel="icon" href="/assets/logo.png" type="image/png">
@@ -45,11 +47,12 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header id="navbar">
   <div class="nav-inner">
     <a href="/en/" class="nav-logo"><img src="/assets/logo.png" alt="NUFA Global Education"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primary-nav">
       <div class="nav-item"><a href="/en/">Home</a></div>
       <div class="nav-item has-dropdown">
         <a href="/en/about">About ▾</a>
@@ -84,13 +87,14 @@
     </nav>
     <div class="nav-cta">
       <div class="lang-switch"><a href="/contact">ID</a><a href="/en/contact" class="active">EN</a></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
       <a href="/en/contact" class="btn btn-primary">Free Consultation</a>
     </div>
   </div>
 </header>
+<span id="main-content" tabindex="-1"></span>
 
 
 <section class="page-hero">
@@ -168,6 +172,10 @@
         <label for="f-message">Message</label>
         <textarea id="f-message" placeholder="Tell us about your school's needs..."></textarea>
       </div>
+      <div class="field field-consent">
+        <label class="consent"><input type="checkbox" id="f-consent" required> <span>I agree that my data is processed according to the <a href="/en/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> so NUFA Global can follow up on this consultation request.</span></label>
+      </div>
+      <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn btn-primary btn-block">Send Consultation Request</button>
       <p class="form-note">We'll respond within 1 business day.</p>
     </form>
@@ -224,7 +232,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 PT NUFA Global Education. All rights reserved.</span>
+      <span>© 2026 PT NUFA Global Education. All rights reserved. · <a href="/en/privacy-policy">Privacy Policy</a></span>
       <div class="footer-social">
         <a href="#" aria-label="Instagram">IG</a>
         <a href="#" aria-label="LinkedIn">IN</a>
